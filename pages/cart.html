@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Hazzi Store</title>
+    
+    <!-- Bootstrap & Icons & Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+    <!-- NAVBAR (Same as index.html) -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top" id="dynamic-navbar">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <img id="site-logo" src="../images/logo.png" alt="Logo" height="40" class="me-2" onerror="this.style.display='none'">
+                    <span class="fw-bold fs-4 business-name">Hazzi Store</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="btn btn-link text-decoration-none p-0" onclick="App.toggleTheme()" title="Toggle Theme">
+                            <i class="bi bi-moon-stars-fill fs-5"></i>
+                        </button>
+                        <a href="wishlist.html" class="position-relative text-decoration-none" title="Wishlist">
+                            <i class="bi bi-heart fs-5" style="color: var(--text-primary);"></i>
+                            <span id="wishlist-count" class="badge bg-danger wishlist-badge" style="display: none;">0</span>
+                        </a>
+                        <a href="cart.html" class="position-relative text-decoration-none" title="Cart">
+                            <i class="bi bi-bag fs-5" style="color: var(--text-primary);"></i>
+                            <span id="cart-count" class="badge bg-primary cart-badge" style="display: none;">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT: CART -->
+    <main class="py-5">
+        <div class="container">
+            <h2 class="fw-bold mb-4">Shopping Cart</h2>
+            
+            <div class="row g-4">
+                <!-- Cart Items Column -->
+                <div class="col-lg-8">
+                    <div id="cart-items-container">
+                        <!-- Populated by cart.js -->
+                        <div class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="products.html" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i> Continue Shopping
+                        </a>
+                        <button id="clear-cart-btn" class="btn btn-outline-danger">
+                            <i class="bi bi-trash me-2"></i> Empty Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cart Summary Column -->
+                <div class="col-lg-4">
+                    <div id="cart-summary" class="card card-custom p-4 sticky-top" style="top: 100px;">
+                        <h4 class="fw-bold mb-3">Order Summary</h4>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal</span>
+                            <span id="cart-subtotal" class="fw-semibold">₦0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Shipping</span>
+                            <span id="cart-shipping" class="fw-semibold">Free</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fs-5 fw-bold">Total</span>
+                            <span id="cart-total" class="fs-5 fw-bold text-primary">₦0</span>
+                        </div>
+                        
+                        <button id="whatsapp-checkout-btn" class="btn btn-success btn-lg w-100 fw-bold">
+                            <i class="bi bi-whatsapp me-2"></i> Order on WhatsApp
+                        </button>
+                        <p class="text-center text-muted small mt-3 mb-0">
+                            <i class="bi bi-shield-lock me-1"></i> Secure checkout via WhatsApp
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER (Same as index.html, but paths adjusted for being inside /pages) -->
+    <footer class="footer-custom" id="dynamic-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="business-name">Hazzi Store</h5>
+                    <p class="small">Premium quality products at unbeatable prices.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <a href="../index.html">Home</a>
+                    <a href="products.html">Shop</a>
+                    <a href="about.html">About Us</a>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Help</h5>
+                    <a href="faq.html">FAQ</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p class="small mb-1"><i class="bi bi-geo-alt me-2"></i> 123 Business Road, Badagry, Lagos</p>
+                    <p class="small mb-1"><i class="bi bi-telephone me-2"></i> +234 800 000 0000</p>
+                    <p class="small mb-0"><i class="bi bi-envelope me-2"></i> support@hazzistore.com</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--border-color);">
+            <div class="text-center small">
+                &copy; <span id="current-year"></span> <span class="business-name">Hazzi Store</span>. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 
+      IMPORTANT: Notice the "../" in the paths! 
+      Because this file is inside the /pages folder, we have to go up one level 
+      to find the /js and /css folders.
+    -->
+    <script src="../js/config.js"></script>
+    <script src="../js/announcement.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/footer.js"></script> 
+    <script src="../js/storage.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>      <!-- Added -->
+    <script src="../js/whatsapp.js"></script>  <!-- Added -->
+    
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

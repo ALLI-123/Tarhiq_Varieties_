@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Products | Hazzi Store</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top" id="dynamic-navbar">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                    <img id="site-logo" src="../images/logo.png" alt="Logo" height="40" class="me-2" onerror="this.style.display='none'">
+                    <span class="fw-bold fs-4 business-name">Hazzi Store</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="products.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="btn btn-link text-decoration-none p-0" onclick="App.toggleTheme()">
+                            <i class="bi bi-moon-stars-fill fs-5"></i>
+                        </button>
+                        <a href="wishlist.html" class="position-relative text-decoration-none">
+                            <i class="bi bi-heart fs-5" style="color: var(--text-primary);"></i>
+                            <span id="wishlist-count" class="badge bg-danger wishlist-badge" style="display: none;">0</span>
+                        </a>
+                        <a href="cart.html" class="position-relative text-decoration-none">
+                            <i class="bi bi-bag fs-5" style="color: var(--text-primary);"></i>
+                            <span id="cart-count" class="badge bg-primary cart-badge" style="display: none;">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="py-5">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">Our Shop</h2>
+                <p class="text-muted mb-0">Showing <span id="results-count" class="fw-bold text-primary">0</span> products</p>
+            </div>
+
+            <!-- Search, Filter & Sort Bar -->
+            <div class="card card-custom p-3 mb-4">
+                <div class="row g-3 align-items-center">
+                    <!-- Search Input -->
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
+                            <input type="text" id="search-input" class="form-control border-start-0" placeholder="Search products...">
+                        </div>
+                    </div>
+                    
+                    <!-- Category Filters -->
+                    <div class="col-md-4">
+                        <div id="category-filters" class="d-flex flex-wrap gap-2">
+                            <!-- Populated by filter.js -->
+                        </div>
+                    </div>
+                    
+                    <!-- Sort Dropdown -->
+                    <div class="col-md-3">
+                        <select id="sort-select" class="form-select">
+                            <option value="default">Sort By: Default</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest Arrivals</option>
+                            <option value="popularity">Popularity (Rating)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid (Populated by JS) -->
+            <div id="shop-products-grid">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                </div>
+            </div>
+                
+              <!-- 🚨 NEW: Pagination Container -->
+            <div id="pagination-container" class="mt-4"></div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-custom" id="dynamic-footer">
+        <div class="container">
+            <div class="text-center small">
+                &copy; <span id="current-year"></span> <span class="business-name">Hazzi Store</span>. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- 
+      IMPORTANT: Notice the order! 
+      filter.js must be loaded before search.js because search.js calls FilterUI.sortProducts()
+    -->
+    <script src="../js/config.js"></script>
+    <script src="../js/announcement.js"></script>
+    <script src="../js/navbar.js"></script> 
+    <script src="../js/footer.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/products.js"></script>
+    <script src="../js/filter.js"></script>
+    <script src="../js/search.js"></script>
+    
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

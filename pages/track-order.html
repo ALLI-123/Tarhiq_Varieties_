@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | Hazzi Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top" id="dynamic-navbar"></nav>
+    </header>
+
+    <main class="py-5">
+        <div class="container" style="max-width: 700px;">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold">Track Your Order</h1>
+                <p class="lead text-muted">Enter your Order ID to check the status</p>
+            </div>
+
+            <div class="card card-custom p-4 p-md-5 mb-4">
+                <form id="track-order-form">
+                    <div class="mb-3">
+                        <label for="order-id-input" class="form-label fw-semibold">Order ID</label>
+                        <input type="text" class="form-control form-control-lg" id="order-id-input" 
+                               placeholder="e.g., TV-01" required>
+                        <div class="form-text">You received this ID via WhatsApp after placing your order.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom btn-lg w-100">
+                        <i class="bi bi-search me-2"></i> Track Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Result Container -->
+            <div id="tracking-result"></div>
+
+            <!-- Help Section -->
+            <div class="card card-custom p-4 mt-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-question-circle me-2"></i> How It Works</h5>
+                <ol class="list-unstyled mb-0">
+                    <li class="mb-2"><i class="bi bi-1-circle-fill text-primary me-2"></i> Place your order via WhatsApp</li>
+                    <li class="mb-2"><i class="bi bi-2-circle-fill text-primary me-2"></i> Receive your Order ID after payment confirmation</li>
+                    <li class="mb-2"><i class="bi bi-3-circle-fill text-primary me-2"></i> Enter your Order ID above to check status</li>
+                    <li class="mb-0"><i class="bi bi-4-circle-fill text-primary me-2"></i> Get real-time updates on your order</li>
+                </ol>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-custom" id="dynamic-footer"></footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/announcement.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/tracking.js"></script>
+</body>
+</html>

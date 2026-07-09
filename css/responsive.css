@@ -1,0 +1,33 @@
+/**
+ * responsive.css
+ * Media queries for mobile and tablet responsiveness.
+ */
+
+/* Tablets and smaller */
+@media (max-width: 991.98px) {
+    .navbar-custom .navbar-collapse {
+        background-color: var(--bg-primary);
+        padding: 1rem;
+        border-radius: 12px;
+        margin-top: 1rem;
+        box-shadow: var(--shadow-md);
+    }
+    
+    .navbar-custom .nav-link {
+        margin: 0.5rem 0;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 575.98px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    
+    .card-custom {
+        border-radius: 12px;
+    }
+    
+    .btn-primary-custom {
+        width: 100%; /* Full width buttons on mobile for easier tapping */
+    }
+}

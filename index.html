@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium e-commerce store built with HTML, CSS, and Vanilla JS.">
+    
+    <!-- Title is dynamically updated by config.js, but this is the fallback -->
+    <title>Hazzi Store | Premium Quality</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts (Inter for a clean, modern look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVBAR (Sticky, Responsive)
+         ========================================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top" id="dynamic-navbar">
+            <div class="container">
+                <!-- Logo & Brand -->
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img id="site-logo" src="images/logo.png" alt="Logo" height="40" class="me-2" onerror="this.style.display='none'">
+                    <span class="fw-bold fs-4 business-name">Hazzi Store</span>
+                </a>
+
+                <!-- Mobile Toggle Button -->
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <i class="bi bi-list fs-2"></i>
+                </button>
+
+                <!-- Nav Links & Icons -->
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="pages/products.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="pages/categories.html">Categories</a></li>
+                        <li class="nav-item"><a class="nav-link" href="pages/about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="pages/contact.html">Contact</a></li>
+                    </ul>
+
+                    <!-- Right Side Icons -->
+                    <div class="d-flex align-items-center gap-3">
+                        <!-- Dark Mode Toggle -->
+                        <button class="btn btn-link text-decoration-none p-0" onclick="App.toggleTheme()" title="Toggle Theme">
+                            <i class="bi bi-moon-stars-fill fs-5" id="theme-icon"></i>
+                        </button>
+
+                        <!-- Wishlist -->
+                        <a href="pages/wishlist.html" class="position-relative text-decoration-none" title="Wishlist">
+                            <i class="bi bi-heart fs-5" style="color: var(--text-primary);"></i>
+                            <span id="wishlist-count" class="badge bg-danger wishlist-badge" style="display: none;">0</span>
+                        </a>
+
+                        <!-- Cart -->
+                        <a href="pages/cart.html" class="position-relative text-decoration-none" title="Cart">
+                            <i class="bi bi-bag fs-5" style="color: var(--text-primary);"></i>
+                            <span id="cart-count" class="badge bg-primary cart-badge" style="display: none;">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+         ========================================== -->
+        <main>
+        <!-- ==========================================
+             HERO SECTION
+             ========================================== -->
+        <section class="bg-light py-5" style="background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2">New Collection 2026</span>
+                        <h1 class="display-3 fw-bold mb-3">Discover Premium <br><span class="text-primary"> Varieties </span></h1>
+                        <p class="lead text-muted mb-4">Curated selections of the finest Kitchen Utensils, fashion, Accessories, Household Items, Back To School, Clothing and Other varieties. Quality you can trust, delivered to your doorstep.</p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="pages/products.html" class="btn btn-primary-custom btn-lg px-4">Shop Now <i class="bi bi-arrow-right ms-2"></i></a>
+                            <a href="pages/categories.html" class="btn btn-outline-secondary btn-lg px-4">Browse Categories</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <img src="https://picsum.photos/seed/hero/600/500" alt="Hero Image" class="img-fluid rounded-4 shadow-lg" style="max-height: 450px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             FEATURED PRODUCTS
+             ========================================== -->
+        <section class="py-5">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold mb-0">Featured Products</h2>
+                    <a href="pages/products.html" class="text-decoration-none fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <!-- This div will be populated by products.js -->
+                <div id="featured-products"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PROMOTIONAL BANNER
+             ========================================== -->
+        <section class="py-5">
+            <div class="container">
+                <div class="card card-custom bg-primary text-white p-5 text-center" style="border-radius: 24px;">
+                    <h2 class="fw-bold mb-3">Get 20% Off Your First Order!</h2>
+                    <p class="lead mb-4 opacity-75">Use code <strong>WELCOME20</strong> at WhatsApp checkout.</p>
+                    <a href="pages/products.html" class="btn btn-light btn-lg px-5 fw-bold text-primary">Claim Offer</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             NEW ARRIVALS
+             ========================================== -->
+        <section class="py-5">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold mb-0">New Arrivals</h2>
+                    <a href="pages/products.html" class="text-decoration-none fw-semibold">View All <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <!-- This div will be populated by products.js -->
+                <div id="new-arrivals"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="footer-custom" id="dynamic-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <!-- About Column -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="business-name">Hazzi Store</h5>
+                    <p class="small">Premium quality products at unbeatable prices. We deliver excellence right to your doorstep.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <a href="index.html">Home</a>
+                    <a href="pages/products.html">Shop</a>
+                    <a href="pages/about.html">About Us</a>
+                    <a href="pages/contact.html">Contact</a>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="col-lg-2 col-md-6">
+                    <h5>Help</h5>
+                    <a href="pages/faq.html">FAQ</a>
+                    <a href="pages/privacy.html">Privacy Policy</a>
+                    <a href="pages/terms.html">Terms & Conditions</a>
+                    <a href="pages/dashboard.html">My Dashboard</a>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-4 col-md-6">
+                    <h5>Contact Us</h5>
+                    <p class="small mb-1"><i class="bi bi-geo-alt me-2"></i> 123 Business Road, Badagry, Lagos</p>
+                    <p class="small mb-1"><i class="bi bi-telephone me-2"></i> +234 800 000 0000</p>
+                    <p class="small mb-0"><i class="bi bi-envelope me-2"></i> support@hazzistore.com</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--border-color);">
+            <div class="text-center small">
+                &copy; <span id="current-year"></span> <span class="business-name">Hazzi Store</span>. All rights reserved. Built by Hazionetechnologies.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS (Order matters! Config -> Storage -> App) -->
+    <script src="js/config.js"></script>
+    <script src="js/announcement.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+     <script src="js/products.js"></script>
+      
+ 
+    <!-- Simple script to update the footer year -->
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
